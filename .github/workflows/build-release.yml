@@ -1,0 +1,37 @@
+name: build-release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Build NSIS + portable and publish to Release
+        run: npx electron-builder --win nsis portable --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload artifacts (also kept as workflow artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MoveseeImageBrowser-windows-x64
+          path: |
+            dist/*.exe
+          if-no-files-found: error
