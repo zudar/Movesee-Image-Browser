@@ -40,6 +40,14 @@ npm run dist:portable     # 只出便携版
 | `dist\MoveseeImageBrowser-1.0.4-setup.exe`（78 MB） | NSIS 安装版：可选安装目录、建桌面/开始菜单快捷方式、可从控制面板卸载 |
 | `dist\MoveseeImageBrowser-1.0.4-portable.exe`（78 MB） | 便携版：**双击即用，不写注册表、不建快捷方式**；首次运行会在 exe 同级生成 `MoveseeImageBrowserData\`（配置 + 缩略图缓存 + 扫描索引都在里面），整个文件夹拷走即为完整迁移 |
 
+**直接下载（GitHub Release，由 CI 构建）**
+
+- Release 页面：<https://github.com/zudar/Movesee-Image-Browser/releases/latest>
+- 安装版：<https://github.com/zudar/Movesee-Image-Browser/releases/download/v1.0.4/MoveseeImageBrowser-1.0.4-setup.exe>
+- 便携版：<https://github.com/zudar/Movesee-Image-Browser/releases/download/v1.0.4/MoveseeImageBrowser-1.0.4-portable.exe>
+
+打包发布也走了 CI：推一个 `v*` 标签（或手动触发 `build-release` 工作流）就会在 `windows-latest` 上用仓库内置的 `GITHUB_TOKEN` 自动 `npm ci` → `electron-builder --win nsis portable --publish always`，把安装版与便携版直接挂到对应 Release，不需要额外的 Personal Access Token。
+
 > 若首次打包卡在 `winCodeSign` 解压报 "Cannot create symbolic link"，是本机未开开发者模式导致 7-Zip 无法建 macOS 符号链接；手动把 `%LOCALAPPDATA%\electron-builder\Cache\winCodeSign\winCodeSign-2.6.0.7z` 解压到同名目录即可（缺失的两个 .dylib 与 Windows 无关）。
 
 ### 品牌与数据目录（v1.0 改名说明）
