@@ -1,0 +1,20 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const PORT = Number(process.env.CDP_PORT || 9353);
+(async () => {
+  const t = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find((p) => /index/.test(p.url));
+  const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => (ws.onopen = r));
+  let s = 0; const p = new Map();
+  ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && p.has(m.id)) { const q = p.get(m.id); p.delete(m.id); m.error ? q.j(m.error) : q.r(m.result); } };
+  const send = (mm, pp) => new Promise((r, j) => { const id = ++s; p.set(id, { r, j }); ws.send(JSON.stringify({ id, method: mm, params: pp })); });
+  const ev = async (b) => { const r = await send('Runtime.evaluate', { expression: `(async()=>{const A=window.__app,state=A.state;${b}})()`, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails)); return r.result.value; };
+  await send('Runtime.enable');
+  const root = path.join(process.env.TEMP, 'limg-test');
+  fs.copyFileSync(path.join(root, 'big_01.jpg'), path.join(root, 'probe_copy.jpg'));
+  console.log('call', JSON.stringify(await ev('const r = await A.startScan(); return {r, startedAt: state.scanStartedAt};')));
+  await new Promise((r) => setTimeout(r, 2500));
+  console.log('after', JSON.stringify(await ev('return {startedAt: state.scanStartedAt, toast: document.getElementById("stageToast").textContent, all: state.all.length, scanning: state.scanning};')));
+  fs.unlinkSync(path.join(root, 'probe_copy.jpg'));
+  ws.close();
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -1,0 +1,490 @@
+'use strict';
+/* ==========================================================================
+   多语言：简体中文 / English
+   - 渲染进程：<script src="i18n.js"> 后通过 window.I18N 使用
+   - 主进程：require('./renderer/i18n.js') 后使用 module.exports
+   ========================================================================== */
+
+const I18N_STRINGS = {
+  zh: {
+    'app.title': 'Movesee Image Browser',
+    'tb.sub': '本地图片浏览器',
+    'app.about': 'Movesee Image Browser v{v} · Electron {e} · Chromium {c}\n配置文件：{p}',
+
+    'empty.title': '选择目录开始浏览',
+    'empty.desc': '鼠标或键盘一动，上 / 下 / 左三块面板会滑出；静止一段时间自动收起',
+    'err.title': '无法预览该图片',
+    'err.desc': '{name}\n文件可能已损坏，或该格式当前不受支持；其余图片浏览不受影响。',
+    'err.timeout': '加载超时，已跳过',
+
+    'top.pickDir': '选择目录',
+    'top.noDir': '未选择目录',
+    'top.scan': '扫描',
+    'top.modeSame': '仅同级',
+    'top.modeRecursive': '含子目录',
+    'top.cancel': '取消',
+    'top.searchPh': '在当前图片池内搜索文件名…',
+    'top.sortName': '文件名',
+    'top.sortMtime': '修改时间',
+    'top.sortSize': '文件大小',
+    'top.sortResolution': '分辨率',
+    'top.sortDir': '升序 / 降序',
+    'top.thumb': '缩略图',
+    'top.settings': '设置（Ctrl+,）',
+    'top.rescan': '点击可重新扫描当前目录',
+
+    'left.scopeCurrent': '当前目录',
+    'left.scopeSubtree': '含子目录',
+    'left.scopeDropped': '拖入的图片',
+    'left.empty': '无图片',
+
+    'drop.title': '松开即可打开图片',
+    'drop.sub': '支持图片文件，也可以拖入整个文件夹进行扫描',
+
+    'bottom.prev': '上一张（←）',
+    'bottom.next': '下一张（→）',
+    'bottom.auto': '自适应',
+    'bottom.autoTitle': '原尺寸打开，超出窗口才等比缩小（A）',
+    'bottom.fit': '适应窗口',
+    'bottom.fitTitle': '按窗口大小完整显示（F）',
+    'bottom.actualTitle': '1:1 原始大小（1）',
+    'bottom.rotL': '逆时针旋转 90°',
+    'bottom.rotR': '顺时针旋转 90°',
+    'bottom.mirror': '水平镜像',
+    'bottom.reset': '重置',
+    'bottom.resetTitle': '重置旋转与缩放（R）',
+    'bottom.anim': '播放 / 暂停动图',
+    'bottom.carousel': '轮播',
+    'bottom.carouselFull': '全屏轮播',
+    'bottom.full': '全屏',
+    'bottom.fullExit': '退出全屏',
+    'bottom.fullTitle': '窗口全屏 / 退出（F11）',
+    'bottom.reveal': '打开所在文件夹',
+    'bottom.copyPath': '复制路径',
+    'bottom.copyImage': '复制图片',
+    'bottom.delete': '删除',
+    'bottom.pause': '暂停',
+    'bottom.play': '播放',
+
+    'car.prev': '上一张（←）',
+    'car.next': '下一张（→）',
+    'car.play': '播放 / 暂停（空格）',
+    'car.interval': '间隔',
+    'car.order': '顺序',
+    'car.orderSeq': '顺序',
+    'car.orderRandom': '随机',
+    'car.exit': '退出',
+    'car.exitTitle': '退出轮播（ESC）',
+    'car.orderSeqFull': '顺序播放',
+    'car.orderRandomFull': '随机播放',
+    'car.skip': '图片无法加载，已自动跳过：{name}',
+
+    'set.title': '设置',
+    'set.uiTitle': '面板自动收起',
+    'set.autohidePre': '静止',
+    'set.autohidePost': '秒后收起',
+    'set.autohideDesc': '设为 0 秒表示面板常显；鼠标停在面板上不会收起。',
+    'set.effect': '滑动效果',
+    'set.effectSlide': '滑动',
+    'set.effectFade': '淡入淡出',
+    'set.effectNone': '无动画',
+    'set.duration': '时长',
+    'set.scopeTitle': '左栏范围',
+    'set.scopeCurrent': '仅当前图片所在目录',
+    'set.scopeSubtree': '当前图片池全部（含子目录）',
+    'set.scopeDesc': '决定左侧单列缩略图显示哪些图片。',
+    'set.extTitle': '图片后缀白名单',
+    'set.extDesc': '用逗号或空格分隔，修改后下次扫描生效。',
+    'set.cacheTitle': '缩略图缓存',
+    'set.cacheOpen': '打开缓存目录',
+    'set.cachePick': '更改目录',
+    'set.cacheClear': '清理缓存',
+    'set.cacheStat': '{n} 个文件 · {s}',
+    'set.carTitle': '轮播默认参数',
+    'set.carInterval': '切换间隔',
+    'set.carOrder': '播放顺序',
+    'set.uiSection': '界面',
+    'set.language': '界面语言',
+    'set.langAuto': '跟随系统',
+    'set.langZh': '简体中文',
+    'set.langEn': 'English',
+    'set.theme': '主题',
+    'set.themeDark': '深蓝磨砂',
+    'set.themeLight': '亮白磨砂',
+    'set.themeNight': '午夜墨黑',
+    'set.themeGraphite': '石墨灰',
+    'set.themeMoss': '森林绿',
+    'set.themeViolet': '星紫',
+    'set.previewBg': '预览背景',
+    'set.lookTitle': '外观微调',
+    'set.lookDesc': '滑杆拖动即时预览；点「跟随主题」恢复当前主题的默认值。',
+    'set.panelAlpha': '面板不透明度',
+    'set.blur': '磨砂强度',
+    'set.ctlAlpha': '控件不透明度',
+    'set.radius': '面板圆角',
+    'set.lookFollow': '跟随主题',
+    'set.marginTitle': '显示边距',
+    'set.marginDesc': '图片在预览区内的留白（0–240 px）；缩放、适应窗口都按这个内容区计算。',
+    'set.marginTop': '上边距',
+    'set.marginRight': '右边距',
+    'set.marginBottom': '下边距',
+    'set.marginLeft': '左边距',
+    'set.marginZero': '全部归零',
+    'set.shellTitle': '系统集成',
+    'set.shellDesc': '在图片文件的资源管理器右键菜单里加一项「用 Movesee Image Browser 打开」；只对安装版生效，开关即时生效。',
+    'set.shellMenu': '资源管理器右键菜单',
+    'set.shellState': '当前状态',
+    'set.shellOn': '已加入',
+    'set.shellOff': '未加入',
+    'set.shellUnsupported': '仅安装版支持',
+    'set.shellFailed': '写入注册表失败',
+    'set.aboutTitle': '关于',
+    'set.reset': '恢复默认',
+    'set.cancel': '取消',
+    'set.save': '保存',
+    'set.saved': '设置已保存',
+
+    'scan.needDir': '请先选择目录',
+    'scan.failed': '扫描失败：{e}',
+    'scan.cancelled': '已取消扫描，本次结果已清空',
+    'scan.done': '扫描完成：{n} 张图片（{s}）',
+    'scan.empty': '该目录下没有找到图片',
+    'scan.progress': '{f} 个文件 · {n} 张 · {d} 个目录',
+    'scan.summary': '共 {n} 张 · 扫描 {f} 个文件 / {d} 个目录 · {s}',
+    'scan.cached': '已从缓存加载：{n} 张（目录与文件均无变化，未重新扫描 · {ms}ms）',
+    'scan.cachedSummary': '共 {n} 张 · 索引保存于 {at} · 校验耗时 {ms}ms',
+    'scanMain.needDir': '未选择目录',
+    'scanMain.notDir': '所选路径不是文件夹',
+    'scanMain.badDir': '目录不存在或无权限：{e}',
+
+    'meta.resolution': '分辨率',
+    'meta.depth': '色深',
+    'meta.format': '格式',
+    'meta.size': '文件大小',
+    'meta.mtime': '修改时间',
+    'meta.loading': '读取信息…',
+    'meta.failed': '读取信息失败',
+    'meta.statFailed': '无法读取文件信息：{e}',
+    'meta.depthUnit': '{n} 位',
+
+    'exif.Make': '品牌',
+    'exif.Model': '型号',
+    'exif.LensModel': '镜头',
+    'exif.DateTimeOriginal': '拍摄时间',
+    'exif.CreateDate': '创建时间',
+    'exif.ExposureTime': '快门',
+    'exif.FNumber': '光圈',
+    'exif.ISO': 'ISO',
+    'exif.FocalLength': '焦距',
+    'exif.Orientation': '方向',
+
+    'act.pathCopied': '已复制路径',
+    'act.imageCopied': '图片已复制到剪贴板',
+    'act.copyFailed': '复制失败',
+    'act.copyUnsupported': '当前格式无法复制到剪贴板',
+    'act.deleteFailed': '删除失败',
+    'act.deleteFailedX': '删除失败：{e}',
+    'act.deleted': '已移入回收站',
+    'act.nativePreview': '该格式由系统解码预览（{ext}）',
+    'act.noCarousel': '当前没有可轮播的图片',
+    'act.dropOpened': '已打开拖入的 {n} 张图片（临时图片池）',
+    'act.dropFolder': '正在扫描拖入的文件夹：{d}',
+    'act.openFolderScan': '已切换到图片所在目录并扫描：{d}',
+    'act.dropNone': '没有识别到可打开的图片或文件夹',
+    'act.dropSkip': '已跳过 {n} 个非图片文件',
+    'act.cacheDirUpdated': '缓存目录已更新',
+    'act.cacheCleared': '已清理 {n} 个缩略图与 {i} 份扫描索引',
+    'act.initFailed': '初始化失败：{e}',
+
+    'dlg.pickTitle': '选择根目录',
+    'dlg.deleteTitle': '删除图片',
+    'dlg.deleteMsg': '确定要删除这张图片吗？',
+    'dlg.deleteDetail': '{name}\n\n删除后会移入回收站，可从回收站恢复。',
+    'dlg.deleteOk': '删除',
+    'dlg.cancel': '取消',
+
+    'menu.file': '文件',
+    'menu.open': '选择目录…',
+    'menu.settings': '设置',
+    'menu.quit': '退出',
+    'menu.view': '视图',
+    'menu.reload': '重新加载',
+    'menu.devtools': '开发者工具',
+    'menu.fullscreen': '窗口全屏',
+    'menu.zoomIn': '界面放大',
+    'menu.zoomOut': '界面缩小',
+    'menu.zoomReset': '重置缩放'
+  },
+
+  en: {
+    'app.title': 'Movesee Image Browser',
+    'tb.sub': 'Local image browser',
+    'app.about': 'Movesee Image Browser v{v} · Electron {e} · Chromium {c}\nConfig: {p}',
+
+    'empty.title': 'Pick a folder to start',
+    'empty.desc': 'Move the mouse or press any key and the top / bottom / left panels slide out; they hide again after a moment of inactivity',
+    'err.title': 'Cannot preview this image',
+    'err.desc': '{name}\nThe file may be damaged or the format is not supported; other images are unaffected.',
+    'err.timeout': 'Loading timed out, skipped',
+
+    'top.pickDir': 'Choose folder',
+    'top.noDir': 'No folder selected',
+    'top.scan': 'Scan',
+    'top.modeSame': 'This folder',
+    'top.modeRecursive': 'Include subfolders',
+    'top.cancel': 'Cancel',
+    'top.searchPh': 'Search file names in the current pool…',
+    'top.sortName': 'Name',
+    'top.sortMtime': 'Modified',
+    'top.sortSize': 'Size',
+    'top.sortResolution': 'Resolution',
+    'top.sortDir': 'Ascending / descending',
+    'top.thumb': 'Thumb',
+    'top.settings': 'Settings (Ctrl+,)',
+    'top.rescan': 'Click to rescan the current folder',
+
+    'left.scopeCurrent': 'This folder',
+    'left.scopeSubtree': 'Subfolders',
+    'left.scopeDropped': 'Dropped files',
+    'left.empty': 'No images',
+
+    'drop.title': 'Drop to open',
+    'drop.sub': 'Image files, or a whole folder to scan',
+
+    'bottom.prev': 'Previous (←)',
+    'bottom.next': 'Next (→)',
+    'bottom.auto': 'Auto',
+    'bottom.autoTitle': 'Open at 100%, shrink only if larger than the window (A)',
+    'bottom.fit': 'Fit',
+    'bottom.fitTitle': 'Fit the whole image in the window (F)',
+    'bottom.actualTitle': '1:1 actual pixels (1)',
+    'bottom.rotL': 'Rotate 90° counter-clockwise',
+    'bottom.rotR': 'Rotate 90° clockwise',
+    'bottom.mirror': 'Flip horizontally',
+    'bottom.reset': 'Reset',
+    'bottom.resetTitle': 'Reset rotation and zoom (R)',
+    'bottom.anim': 'Pause / play animation',
+    'bottom.carousel': 'Slideshow',
+    'bottom.carouselFull': 'Fullscreen',
+    'bottom.full': 'Full screen',
+    'bottom.fullExit': 'Exit full screen',
+    'bottom.fullTitle': 'Toggle window fullscreen (F11)',
+    'bottom.reveal': 'Reveal in folder',
+    'bottom.copyPath': 'Copy path',
+    'bottom.copyImage': 'Copy image',
+    'bottom.delete': 'Delete',
+    'bottom.pause': 'Pause',
+    'bottom.play': 'Play',
+
+    'car.prev': 'Previous (←)',
+    'car.next': 'Next (→)',
+    'car.play': 'Play / pause (Space)',
+    'car.interval': 'Every',
+    'car.order': 'Order',
+    'car.orderSeq': 'Sequential',
+    'car.orderRandom': 'Random',
+    'car.exit': 'Exit',
+    'car.exitTitle': 'Exit slideshow (ESC)',
+    'car.orderSeqFull': 'Sequential',
+    'car.orderRandomFull': 'Random',
+    'car.skip': 'Image failed to load, skipped: {name}',
+
+    'set.title': 'Settings',
+    'set.uiTitle': 'Auto-hide panels',
+    'set.autohidePre': 'Hide after',
+    'set.autohidePost': 's idle',
+    'set.autohideDesc': '0 means panels stay visible; hovering a panel keeps it open.',
+    'set.effect': 'Animation',
+    'set.effectSlide': 'Slide',
+    'set.effectFade': 'Fade',
+    'set.effectNone': 'None',
+    'set.duration': 'Duration',
+    'set.scopeTitle': 'Left list scope',
+    'set.scopeCurrent': 'Only the current image folder',
+    'set.scopeSubtree': 'Whole pool (incl. subfolders)',
+    'set.scopeDesc': 'Controls which images appear in the left thumbnail column.',
+    'set.extTitle': 'Image extensions',
+    'set.extDesc': 'Separate with commas or spaces; applies to the next scan.',
+    'set.cacheTitle': 'Thumbnail cache',
+    'set.cacheOpen': 'Open cache folder',
+    'set.cachePick': 'Change folder',
+    'set.cacheClear': 'Clear cache',
+    'set.cacheStat': '{n} files · {s}',
+    'set.carTitle': 'Slideshow defaults',
+    'set.carInterval': 'Interval',
+    'set.carOrder': 'Order',
+    'set.uiSection': 'Appearance',
+    'set.language': 'Language',
+    'set.langAuto': 'System default',
+    'set.langZh': 'Simplified Chinese',
+    'set.langEn': 'English',
+    'set.theme': 'Theme',
+    'set.themeDark': 'Deep blue',
+    'set.themeLight': 'Bright white',
+    'set.themeNight': 'Midnight',
+    'set.themeGraphite': 'Graphite',
+    'set.themeMoss': 'Forest',
+    'set.themeViolet': 'Violet',
+    'set.previewBg': 'Preview background',
+    'set.lookTitle': 'Fine tune',
+    'set.lookDesc': 'Sliders preview live; "Follow theme" restores the current theme defaults.',
+    'set.panelAlpha': 'Panel opacity',
+    'set.blur': 'Frost blur',
+    'set.ctlAlpha': 'Control opacity',
+    'set.radius': 'Panel radius',
+    'set.lookFollow': 'Follow theme',
+    'set.marginTitle': 'Display margins',
+    'set.marginDesc': 'Blank space around the image (0–240 px). Zoom and Fit use this content box.',
+    'set.marginTop': 'Top',
+    'set.marginRight': 'Right',
+    'set.marginBottom': 'Bottom',
+    'set.marginLeft': 'Left',
+    'set.marginZero': 'Reset all',
+    'set.shellTitle': 'Windows integration',
+    'set.shellDesc': 'Adds “Open with Movesee Image Browser” to the right-click menu of image files. Installed build only; the switch applies immediately.',
+    'set.shellMenu': 'Explorer context menu',
+    'set.shellState': 'Status',
+    'set.shellOn': 'Added',
+    'set.shellOff': 'Not added',
+    'set.shellUnsupported': 'Installed build only',
+    'set.shellFailed': 'Registry write failed',
+    'set.aboutTitle': 'About',
+    'set.reset': 'Defaults',
+    'set.cancel': 'Cancel',
+    'set.save': 'Save',
+    'set.saved': 'Settings saved',
+
+    'scan.needDir': 'Please choose a folder first',
+    'scan.failed': 'Scan failed: {e}',
+    'scan.cancelled': 'Scan cancelled, results cleared',
+    'scan.done': 'Scan finished: {n} images ({s})',
+    'scan.empty': 'No images found in this folder',
+    'scan.progress': '{f} files · {n} images · {d} folders',
+    'scan.summary': '{n} images · scanned {f} files / {d} folders · {s}',
+    'scan.cached': 'Loaded from cache: {n} images (no changes detected, skipped rescan · {ms}ms)',
+    'scan.cachedSummary': '{n} images · index saved {at} · validated in {ms}ms',
+    'scanMain.needDir': 'No folder selected',
+    'scanMain.notDir': 'The selected path is not a folder',
+    'scanMain.badDir': 'Folder missing or no permission: {e}',
+
+    'meta.resolution': 'Resolution',
+    'meta.depth': 'Color depth',
+    'meta.format': 'Format',
+    'meta.size': 'Size',
+    'meta.mtime': 'Modified',
+    'meta.loading': 'Reading info…',
+    'meta.failed': 'Failed to read info',
+    'meta.statFailed': 'Could not read file info: {e}',
+    'meta.depthUnit': '{n} bit',
+
+    'exif.Make': 'Make',
+    'exif.Model': 'Model',
+    'exif.LensModel': 'Lens',
+    'exif.DateTimeOriginal': 'Taken',
+    'exif.CreateDate': 'Created',
+    'exif.ExposureTime': 'Shutter',
+    'exif.FNumber': 'Aperture',
+    'exif.ISO': 'ISO',
+    'exif.FocalLength': 'Focal length',
+    'exif.Orientation': 'Orientation',
+
+    'act.pathCopied': 'Path copied',
+    'act.imageCopied': 'Image copied to clipboard',
+    'act.copyFailed': 'Copy failed',
+    'act.copyUnsupported': 'This format cannot be copied to the clipboard',
+    'act.deleteFailed': 'Delete failed',
+    'act.deleteFailedX': 'Delete failed: {e}',
+    'act.deleted': 'Moved to the recycle bin',
+    'act.nativePreview': 'Preview decoded by the system ({ext})',
+    'act.noCarousel': 'Nothing to play in this pool',
+    'act.dropOpened': 'Opened {n} dropped images (temporary pool)',
+    'act.dropFolder': 'Scanning dropped folder: {d}',
+    'act.openFolderScan': 'Switched to the image folder and scanning: {d}',
+    'act.dropNone': 'No image files or folders recognized',
+    'act.dropSkip': 'Skipped {n} non-image files',
+    'act.cacheDirUpdated': 'Cache folder updated',
+    'act.cacheCleared': 'Removed {n} thumbnails and {i} scan index files',
+    'act.initFailed': 'Failed to initialize: {e}',
+
+    'dlg.pickTitle': 'Choose root folder',
+    'dlg.deleteTitle': 'Delete image',
+    'dlg.deleteMsg': 'Delete this image?',
+    'dlg.deleteDetail': '{name}\n\nIt will be moved to the recycle bin and can be restored from there.',
+    'dlg.deleteOk': 'Delete',
+    'dlg.cancel': 'Cancel',
+
+    'menu.file': 'File',
+    'menu.open': 'Open folder…',
+    'menu.settings': 'Settings',
+    'menu.quit': 'Quit',
+    'menu.view': 'View',
+    'menu.reload': 'Reload',
+    'menu.devtools': 'Developer tools',
+    'menu.fullscreen': 'Toggle fullscreen',
+    'menu.zoomIn': 'Zoom in',
+    'menu.zoomOut': 'Zoom out',
+    'menu.zoomReset': 'Reset zoom'
+  }
+};
+
+/** 把 auto / zh / en 变成实际语言（默认英文；auto 时才跟随系统） */
+function i18nPickLang(setting, sysLocale) {
+  if (setting === 'zh' || setting === 'en') return setting;
+  if (setting !== 'auto') return 'en';
+  const loc = String(sysLocale || 'en').toLowerCase();
+  return loc.startsWith('zh') ? 'zh' : 'en';
+}
+
+let I18N_LANG = 'en';
+
+function i18nSetLang(lang) {
+  I18N_LANG = I18N_STRINGS[lang] ? lang : 'en';
+  return I18N_LANG;
+}
+
+function i18nGetLang() { return I18N_LANG; }
+
+function i18nT(key, params) {
+  const dict = I18N_STRINGS[I18N_LANG] || I18N_STRINGS.en;
+  let text = dict[key];
+  if (text === undefined) text = I18N_STRINGS.en[key];   // 回退链：当前语言 → en → zh 源串
+  if (text === undefined) text = I18N_STRINGS.zh[key];
+  if (text === undefined) return key;
+  if (params) {
+    text = text.replace(/\{(\w+)\}/g, (m, k) => (params[k] === undefined ? m : String(params[k])));
+  }
+  return text;
+}
+
+/** 把 data-i18n / data-i18n-title / data-i18n-ph 写到 DOM 上 */
+function i18nApply(root) {
+  const scope = root || (typeof document !== 'undefined' ? document : null);
+  if (!scope) return;
+  scope.querySelectorAll('[data-i18n]').forEach((el) => {
+    el.textContent = i18nT(el.getAttribute('data-i18n'));
+  });
+  scope.querySelectorAll('[data-i18n-title]').forEach((el) => {
+    el.title = i18nT(el.getAttribute('data-i18n-title'));
+  });
+  scope.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+    el.placeholder = i18nT(el.getAttribute('data-i18n-ph'));
+  });
+  if (typeof document !== 'undefined') document.documentElement.lang = I18N_LANG === 'en' ? 'en' : 'zh-CN';
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    I18N_STRINGS, i18nPickLang, i18nSetLang, i18nGetLang, i18nT, i18nApply,
+    pickLang: i18nPickLang, setLang: i18nSetLang, getLang: i18nGetLang, t: i18nT, apply: i18nApply
+  };
+}
+if (typeof window !== 'undefined') {
+  window.I18N = {
+    STRINGS: I18N_STRINGS,
+    pickLang: i18nPickLang,
+    setLang: i18nSetLang,
+    getLang: i18nGetLang,
+    t: i18nT,
+    apply: i18nApply
+  };
+}

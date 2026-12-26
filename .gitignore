@@ -1,0 +1,22 @@
+# 依赖与产物
+node_modules/
+dist/
+*.log
+debug.log
+
+# 便携版数据目录
+MoveseeImageBrowserData/
+MoveseeImageBrowserData-*/
+
+# 本地测试 / 截图产物（脚本保留，图片不入库）
+tests/**/*.png
+tests/*.png
+tests/**/*.mp4
+tests/**/*.exe
+tests/**/*.json
+!tests/package.json
+
+# 系统垃圾
+.DS_Store
+Thumbs.db
+desktop.ini
